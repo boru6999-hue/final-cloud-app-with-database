@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>Exam Result</title>
+</head>
+<body>
+<div class="container mt-4">
+    <h2>{{ course.name }} - Exam Result</h2>
+
+    {% if total_score >= 80 %}
+    <div class="alert alert-success">
+        <h4>Congratulations! You passed the exam!</h4>
+        <p>Your total score: <strong>{{ total_score }}%</strong></p>
+    </div>
+    {% else %}
+    <div class="alert alert-danger">
+        <h4>You did not pass the exam.</h4>
+        <p>Your total score: <strong>{{ total_score }}%</strong></p>
+    </div>
+    {% endif %}
+
+    <h4>Exam Results</h4>
+    {% for question in questions %}
+    <div class="card mb-3">
+        <div class="card-header">
+            <strong>{{ question.content }}</strong> ({{ question.grade }} points)
+        </div>
+        <div class="card-body">
+            {% for choice in question.choice_set.all %}
+            <div>
+                {% if choice.is_correct %}
+                    <span class="text-success">&#10003; Correct answer:</span>
+                {% else %}
+                    <span class="text-muted">&#10007;</span>
+                {% endif %}
+                {{ choice.content }}
+                {% if choice in choices %}<strong>(Your answer)</strong>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <a href="{% url 'onlinecourse:course_details' course.id %}" class="btn btn-primary">Try Again</a>
+    <a href="{% url 'onlinecourse:index' %}" class="btn btn-secondary">Back to Courses</a>
+</div>
+</body>
+</html>
